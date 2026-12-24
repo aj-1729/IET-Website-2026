@@ -1,4 +1,4 @@
-const aboutHands = '/assets/about/about-hands.png';
+const aboutHands = '/assets/about/about-hands.webp';
 
 function About() {
   const handleSpotlight = (e) => {

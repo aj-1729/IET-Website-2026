@@ -30,7 +30,7 @@ export const pastEvents = [
     title: 'Split Solve',
     type: 'Informal Event',
     detail: '21 MAR · ROOM 217',
-    image: '/events/split-solve.jpg',
+    image: '/events/split-solve.webp',
     theme: 'split',
   },
   {
@@ -50,7 +50,7 @@ export const pastEvents = [
     description2:
       'Some of the topics covered include operators, loops, arrays and pointers. The workshop is designed to give beginners a strong foundation in C++ programming and help them understand the fundamentals of programming in a practical and approachable way.',
     topics: ['Operators', 'Loops', 'Arrays', 'Pointers'],
-    image: '/events/cpp-workshop.jpg',
+    image: '/events/cpp-workshop.webp',
     theme: 'cpp',
     summary:
       'An annual flagship three-day workshop introducing first-year students to C++ fundamentals, syntax, control structures, and pointers with hands-on peer mentoring.',
@@ -59,21 +59,21 @@ export const pastEvents = [
     title: 'SWE Quest',
     type: 'Interview Preparation',
     detail: 'PHASE I / COMPETE · PHASE II / MOCK INTERVIEWS',
-    image: '/events/swe-quest.jpg',
+    image: '/events/swe-quest.webp',
     theme: 'swe',
   },
   {
     title: 'Rewind Recode',
     type: 'Coding Challenge',
     detail: 'PRIZE POOL 50K+ · CERTIFICATES FOR ALL',
-    image: '/events/rewind-recode.jpg',
+    image: '/events/rewind-recode.webp',
     theme: 'rewind',
   },
   {
     title: 'Blind Coding',
     type: 'Formal Event',
     detail: '06 SEP · R&D LAB 6 · 9 AM',
-    image: '/events/blind-coding.jpg',
+    image: '/events/blind-coding.webp',
     theme: 'blind',
   },
 ];
