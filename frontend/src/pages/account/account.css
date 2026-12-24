@@ -349,6 +349,36 @@
     border-color: #a78bfa;
 }
 
+.member-password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.member-password-field .member-profile-input {
+    padding-right: 2.75rem;
+}
+
+.member-password-toggle {
+    position: absolute;
+    right: 0.45rem;
+    background: transparent;
+    border: none;
+    color: var(--muted, #a4a9ae);
+    padding: 0.4rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.member-password-toggle:hover {
+    color: var(--text, #f3f4f1);
+    background: rgba(255, 255, 255, 0.06);
+}
+
 .member-select {
     color-scheme: dark;
     cursor: pointer;
