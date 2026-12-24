@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /login
+Disallow: /account
+Disallow: /profile
+
+Sitemap: https://www.ietbitmesra.com/sitemap.xml

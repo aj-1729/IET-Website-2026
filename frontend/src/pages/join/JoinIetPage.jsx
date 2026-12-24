@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import SEO from '../../components/SEO';
 import Arrow from '../../components/Arrow';
 import './join.css';
 
@@ -57,6 +58,15 @@ export default function JoinIetPage() {
 
     return (
         <>
+            <SEO
+                title="Join IET"
+                description="Apply to join the IET Student Chapter at BIT Mesra. Explore winter and fall recruitment drives for CP, development, and design."
+                canonicalUrl="/join"
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Join IET', path: '/join' },
+                ]}
+            />
             <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
             {/* Hero — centred (this page intentionally differs) */}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Arrow from '../../components/Arrow';
 import Navbar from '../../components/Navbar';
+import SEO from '../../components/SEO';
 import JoinIetPage from '../join/JoinIetPage';
 import { pageContent } from './data/pages';
 import ImageCarousel from '../about/components/ImageCarousel';
@@ -29,6 +30,15 @@ function StandalonePage({ path }) {
 
   return (
     <>
+      <SEO
+        title={label ? label.charAt(0) + label.slice(1).toLowerCase() : 'About'}
+        description={desc}
+        canonicalUrl={path}
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: label ? label.charAt(0) + label.slice(1).toLowerCase() : 'About', path },
+        ]}
+      />
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} currentPath={path} />
 
       <main>

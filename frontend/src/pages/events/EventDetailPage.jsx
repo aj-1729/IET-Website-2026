@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
+import SEO from '../../components/SEO';
 import Arrow from '../../components/Arrow';
 import { apiRequest } from '../../lib/api';
 import { navigateTo } from '../../lib/navigation';
@@ -170,6 +171,20 @@ export default function EventDetailPage({ slug }) {
 
     return (
         <div className="event-detail-page-wrapper">
+            <SEO
+                title={event?.title || 'Event Details'}
+                description={
+                    event?.description ||
+                    'View event details, schedule, and registration for IET Student Chapter, BIT Mesra.'
+                }
+                image={event?.poster_url || event?.image_url}
+                canonicalUrl={`/events/${slug}`}
+                breadcrumbs={[
+                    { name: 'Home', path: '/' },
+                    { name: 'Events', path: '/events' },
+                    { name: event?.title || slug, path: `/events/${slug}` },
+                ]}
+            />
             <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} currentPath="/events" />
 
             <main className="event-detail-main container">

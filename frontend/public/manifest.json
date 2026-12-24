@@ -1,0 +1,23 @@
+{
+  "name": "IET Student Chapter, BIT Mesra",
+  "short_name": "IET BIT Mesra",
+  "description": "IET Student Chapter at BIT Mesra — Build. Compete. Ship.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d0f",
+  "theme_color": "#0b0d0f",
+  "icons": [
+    {
+      "src": "/assets/shared/iet-logo-bg.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/shared/iet-logo-bg.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -2,12 +2,22 @@ import { useState } from 'react';
 import Arrow from '../../components/Arrow';
 import GallerySection from '../../components/GallerySection';
 import Navbar from '../../components/Navbar';
+import SEO from '../../components/SEO';
 
 function GalleryPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
+      <SEO
+        title="Gallery"
+        description="Browse moments from workshops, hackathons, and community events at IET Student Chapter, BIT Mesra."
+        canonicalUrl="/gallery"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Gallery', path: '/gallery' },
+        ]}
+      />
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} currentPath="/gallery" />
       <main>
         <section className="page-hero gallery-hero container">

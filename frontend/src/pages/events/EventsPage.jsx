@@ -3,6 +3,7 @@ import EventModal from './components/EventModal';
 import LiveEvents from './components/LiveEvents';
 import AdminEventModal from '../login/components/AdminEventModal';
 import Footer from '../../components/Footer';
+import SEO from '../../components/SEO';
 import Navbar from '../../components/Navbar';
 import PastEvents from '../../components/PastEvents';
 import TechLinesHud from '../about/components/TechLinesHud';
@@ -23,6 +24,15 @@ function EventsPage() {
 
   return (
     <>
+      <SEO
+        title="Events"
+        description="Explore upcoming and past workshops, coding contests, talks, and build sessions hosted by IET Student Chapter, BIT Mesra."
+        canonicalUrl="/events"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Events', path: '/events' },
+        ]}
+      />
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} currentPath="/events" />
       <section className="page-hero container page-hero-about events-hero">
         <div className="page-hero-content events-hero-content">

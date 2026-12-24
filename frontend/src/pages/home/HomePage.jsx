@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Footer from '../../components/Footer';
+import SEO from '../../components/SEO';
 import GallerySection from '../../components/GallerySection';
 import Navbar from '../../components/Navbar';
 import PastEvents from '../../components/PastEvents';
@@ -16,6 +17,7 @@ function HomePage() {
 
   return (
     <div id="top" className="home-page">
+      <SEO canonicalUrl="/" />
       <div className="scroll-progress" aria-hidden="true"></div>
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} currentPath="/" />
       <main>

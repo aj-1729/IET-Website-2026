@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Footer from '../../components/Footer';
+import SEO from '../../components/SEO';
 import ExecutiveTree from './components/HierarchyTree';
 import Navbar from '../../components/Navbar';
 import TeamMemberModal from './components/TeamMemberModal';
@@ -11,6 +12,15 @@ function TeamPage() {
 
   return (
     <div id="top" className="team-page">
+      <SEO
+        title="Team"
+        description="Meet the executive body and student members leading the IET Student Chapter at BIT Mesra."
+        canonicalUrl="/team"
+        breadcrumbs={[
+          { name: 'Home', path: '/' },
+          { name: 'Team', path: '/team' },
+        ]}
+      />
       <Navbar menuOpen={menuOpen} setMenuOpen={setMenuOpen} currentPath="/team" />
       <main className="team-page-main">
         <section className="page-hero container team-hero">
