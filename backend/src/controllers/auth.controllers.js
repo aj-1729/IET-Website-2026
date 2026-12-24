@@ -1,11 +1,19 @@
-import { validateLoginInput } from '../validators/auth.validator.js';
+import {
+    validateLoginInput,
+    validatePasswordChangeInput,
+} from '../validators/auth.validator.js';
 import { clearLegacyAuthCookies } from '../config/security.js';
 import {
     ADMIN_SESSION_MAX_AGE_MS,
     destroySessionAndClearCookies,
     establishUserSession,
 } from '../config/sessionStores.js';
-import { authenticateAdmin, getAuthenticatedAdmin } from '../services/auth.service.js';
+import {
+    authenticateAdmin,
+    changeAdminPassword,
+    getAuthenticatedAdmin,
+} from '../services/auth.service.js';
+import { revokeOtherAdminSessions } from '../repositories/admin.repository.js';
 import { findMemberById } from '../repositories/member.repository.js';
 import { publicMember } from './memberAuth.controllers.js';
 
@@ -45,6 +53,47 @@ export async function login(req, res, next) {
                 accountType: 'admin',
                 adminLevel: admin.adminLevel,
             },
+        });
+    } catch (error) {
+        return next(error);
+    }
+}
+
+export async function changePassword(req, res, next) {
+    try {
+        const validation = validatePasswordChangeInput(req.body);
+        if (!validation.valid) {
+            return res.status(400).json({
+                success: false,
+                message: validation.message,
+            });
+        }
+
+        const result = await changeAdminPassword(
+            req.admin.id,
+            validation.currentPassword,
+            validation.newPassword
+        );
+
+        if (!result.ok) {
+            return res.status(result.status).json({
+                success: false,
+                message: result.message,
+            });
+        }
+
+        await establishUserSession(req, req.admin.id, 'admin', ADMIN_SESSION_MAX_AGE_MS);
+        clearLegacyAuthCookies(res);
+
+        try {
+            await revokeOtherAdminSessions(req.admin.id, req.sessionID);
+        } catch (cleanupError) {
+            console.error('Failed to revoke other admin sessions after password change:', cleanupError.message);
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: 'Password updated successfully. Other active sessions have been signed out.',
         });
     } catch (error) {
         return next(error);

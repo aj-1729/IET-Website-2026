@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { apiRequest } from '../../../lib/api';
 import { navigateTo } from '../../../lib/navigation';
 import AdminAccountForm from './AdminAccountForm';
+import AdminChangePasswordModal from './AdminChangePasswordModal';
 import AdminEventModal from './AdminEventModal';
 import AdminArchiveConfirmModal from './AdminArchiveConfirmModal';
 
@@ -44,6 +45,7 @@ export default function AdminDashboard({ admin }) {
     const [stateFilter, setStateFilter] = useState('All Active');
 
     const [modalState, setModalState] = useState({ open: false, event: null });
+    const [passwordModalOpen, setPasswordModalOpen] = useState(false);
     const [archiveTarget, setArchiveTarget] = useState(null);
     const [busyEventId, setBusyEventId] = useState(null);
 
@@ -201,6 +203,13 @@ export default function AdminDashboard({ admin }) {
                     <button
                         type="button"
                         className="btn-view-site"
+                        onClick={() => setPasswordModalOpen(true)}
+                    >
+                        Change Password
+                    </button>
+                    <button
+                        type="button"
+                        className="btn-view-site"
                         onClick={() => navigateTo('/admin/registrations')}
                     >
                         All Registrations ↗
@@ -215,7 +224,7 @@ export default function AdminDashboard({ admin }) {
                 </div>
             </div>
 
-            {canManage && <AdminAccountForm />}
+            {canManage && <AdminAccountForm currentAdminId={admin.id} />}
 
             {/* Metrics cards */}
             <div className="admin-metrics-grid">
@@ -513,6 +522,13 @@ export default function AdminDashboard({ admin }) {
                 initialEvent={modalState.event}
                 onClose={() => setModalState({ open: false, event: null })}
                 onEventSaved={() => fetchAdminEvents(includeArchived)}
+            />
+
+            <AdminChangePasswordModal
+                key={passwordModalOpen ? 'pw-open' : 'pw-closed'}
+                isOpen={passwordModalOpen}
+                adminEmail={admin.email}
+                onClose={() => setPasswordModalOpen(false)}
             />
 
             <AdminArchiveConfirmModal
