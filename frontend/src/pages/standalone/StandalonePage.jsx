@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Arrow from '../../components/Arrow';
 import Navbar from '../../components/Navbar';
+import JoinIetPage from '../join/JoinIetPage';
 import { pageContent } from './data/pages';
 import ImageCarousel from '../about/components/ImageCarousel';
 import SocialsSection from '../about/components/SocialsSection';
@@ -14,6 +15,9 @@ const aboutInitiatives = '/assets/about/about-initiatives.png';
 
 function StandalonePage({ path }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  if (path === '/join') {
+    return <JoinIetPage />;
+  }
 
   const [label, title, desc] = pageContent[path] || pageContent['/about'];
 
